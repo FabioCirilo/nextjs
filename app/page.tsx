@@ -1,4 +1,5 @@
-import { cacheLife } from 'next/cache'
+//import { cacheLife } from 'next/cache'
+export const instant = false
 
 interface DataProps {
   id: number
@@ -12,13 +13,28 @@ interface DataProps {
   }
 }
 
-async function getData() {
-  'use cache'
-  cacheLife('hours')
-  // * https://api.github.com/users/fabiocirilo/repos
-  const response = await fetch('https://api.github.com/users/fabiocirilo/repos')
-
+async function delayFetch(url: string, delay: number) {
+  await new Promise(resolve => setTimeout(resolve, delay))
+  const response = await fetch(url)
   return response.json()
+}
+
+// async function getData() {
+//   'use cache'
+//   cacheLife('hours')
+//   // * https://api.github.com/users/fabiocirilo/repos
+//   const response = await fetch('https://api.github.com/users/fabiocirilo/repos')
+
+//   return response.json()
+// }
+
+// ! Usando o delay
+async function getData() {
+  const data = await delayFetch(
+    'https://api.github.com/users/fabiocirilo/repos',
+    2000
+  )
+  return data
 }
 
 export default async function Home() {
