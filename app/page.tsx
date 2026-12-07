@@ -1,3 +1,5 @@
+import { OwnerRepo } from '@/component/ownerRepo'
+
 //import { cacheLife } from 'next/cache'
 export const instant = false
 
@@ -49,7 +51,12 @@ export default async function Home() {
       {data.map(item => (
         <div key={item.id}>
           <strong>Repositorio: </strong> <a>{item.name}</a>
-          <br /> <br />
+          <br />
+          <OwnerRepo
+            avatar_url={item.owner.avatar_url}
+            name={item.owner.login}
+          />
+          <br />
         </div>
       ))}
     </main>
